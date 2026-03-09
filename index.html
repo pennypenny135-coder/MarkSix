@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mark Six 六合彩分析器</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(135deg,#0a0a0f,#111118,#0a0a0f);color:#e5e5e5;min-height:100vh}
+header{background:rgba(17,17,24,0.9);border-bottom:1px solid #2a2a3a;position:sticky;top:0;z-index:50;backdrop-filter:blur(8px)}
+.container{max-width:960px;margin:0 auto;padding:0 16px}
+.header-inner{display:flex;align-items:center;gap:12px;padding:16px 0}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#eab308,#f97316);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 12px rgba(234,179,8,0.3)}
+.title{font-size:20px;font-weight:700;background:linear-gradient(90deg,#eab308,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.subtitle{font-size:11px;color:#666}
+nav{display:flex;gap:4px;padding-bottom:0}
+.tab{display:flex;align-items:center;gap:6px;padding:10px 20px;border-radius:8px 8px 0 0;font-size:14px;font-weight:500;cursor:pointer;border:none;color:#888;background:transparent;transition:all 0.2s}
+.tab:hover{color:#ccc;background:rgba(40,40,55,0.5)}
+.tab.active{background:#1e1e2e;color:#eab308;border-top:2px solid #eab308}
+main{padding:24px 0}
+.card{background:rgba(30,30,46,0.8);border:1px solid #2a2a3a;border-radius:12px;padding:20px;margin-bottom:16px;backdrop-filter:blur(4px)}
+label.field-label{display:block;font-size:13px;color:#888;margin-bottom:6px}
+input[type="number"],input[type="date"],input[type="text"]{background:#111118;border:1px solid #444;border-radius:8px;padding:10px 14px;color:#fff;font-size:14px;outline:none;transition:border-color 0.2s}
+input:focus{border-color:#eab308}
+.btn{padding:10px 24px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;border:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:linear-gradient(135deg,#eab308,#f97316);color:#111}
+.btn-primary:hover{background:linear-gradient(135deg,#ca9a06,#ea6d14)}
+.btn-green{background:#16a34a;color:#fff}
+.btn-green:hover{background:#15803d}
+.btn-blue{background:#2563eb;color:#fff}
+.btn-blue:hover{background:#1d4ed8}
+.btn-purple{background:#7c3aed;color:#fff}
+.btn-purple:hover{background:#6d28d9}
+.btn-red{background:#dc2626;color:#fff}
+.btn-red:hover{background:#b91c1c}
+.btn-gray{background:#374151;color:#fff}
+.btn-gray:hover{background:#4b5563}
+.btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+.btn-sm{padding:6px 14px;font-size:12px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+.input-full{width:100%}
+.hint{font-size:11px;color:#555;margin-top:4px}
+.error{color:#f87171;font-size:13px;margin-top:8px}
+.ball{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;font-size:20px;font-weight:700;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+.ball-sm{width:32px;height:32px;font-size:13px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.ball-r1-9{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.ball-r10-19{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+.ball-r20-29{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.ball-r30-39{background:linear-gradient(135deg,#a855f7,#7c3aed)}
+.ball-r40-49{background:linear-gradient(135deg,#eab308,#ca8a04)}
+.ball-placeholder{background:#374151;color:#666}
+.result-area{text-align:center;padding:24px}
+.balls-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.eligible-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:500;margin:3px}
+.eligible-tag.selected{background:rgba(234,179,8,0.2);color:#fbbf24;box-shadow:0 0 0 1px #eab308}
+.eligible-tag.normal{background:rgba(55,65,81,0.5);color:#888}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#1a1a28;padding:10px 12px;text-align:center;font-weight:600;color:#aaa;border-bottom:1px solid #2a2a3a}
+th:first-child{text-align:left}
+td{padding:10px 12px;text-align:center;border-bottom:1px solid rgba(42,42,58,0.5)}
+tr:hover{background:rgba(55,65,81,0.2)}
+.progress-wrap{display:flex;align-items:center;gap:10px}
+.progress-bar{flex:1;height:16px;background:#2a2a3a;border-radius:8px;overflow:hidden}
+.progress-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#eab308,#f97316);transition:width 0.5s}
+.prob-text{font-family:monospace;font-size:13px;color:#ccc;width:50px;text-align:right}
+.actions-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.form-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.form-group{display:flex;flex-direction:column;gap:4px}
+.form-group label{font-size:12px;color:#888}
+.form-group input{width:60px;text-align:center}
+.form-group input.date-input{width:150px;text-align:left}
+.special-input{border-color:#dc2626!important;color:#f87171!important}
+.empty-state{text-align:center;padding:48px 16px;color:#555}
+.empty-state .emoji{font-size:48px;margin-bottom:12px}
+.empty-state p{margin:4px 0}
+.record-count{text-align:right;font-size:12px;color:#555;margin-top:8px}
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid #2a2a3a}
+.delete-btn{background:none;border:none;color:#555;cursor:pointer;font-size:16px;transition:color 0.2s;padding:4px}
+.delete-btn:hover{color:#f87171}
+.analysis-ball{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;font-size:13px;font-weight:700}
+.ab-red{background:rgba(239,68,68,0.15);color:#f87171}
+.ab-blue{background:rgba(59,130,246,0.15);color:#60a5fa}
+.ab-green{background:rgba(34,197,94,0.15);color:#4ade80}
+.ab-purple{background:rgba(168,85,247,0.15);color:#c084fc}
+.ab-yellow{background:rgba(234,179,8,0.15);color:#fbbf24}
+.record-ball{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:12px;font-weight:700}
+.rb-normal{background:rgba(234,179,8,0.15);color:#fbbf24}
+.rb-special{background:rgba(239,68,68,0.15);color:#f87171}
+.spacer{flex:1}
+footer{border-top:1px solid #1a1a28;padding:16px;text-align:center;font-size:11px;color:#444;margin-top:40px}
+.hidden{display:none}
+.animate-appear{animation:appear 0.4s ease-out}
+@keyframes appear{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="logo">🎱</div>
+      <div>
+        <div class="title">Mark Six 分析器</div>
+        <div class="subtitle">六合彩號碼分析工具</div>
+      </div>
+    </div>
+    <nav>
+      <button class="tab active" data-tab="generate" onclick="switchTab('generate')">🎰 生成</button>
+      <button class="tab" data-tab="analysis" onclick="switchTab('analysis')">📊 分析</button>
+      <button class="tab" data-tab="records" onclick="switchTab('records')">📋 記錄</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ===== GENERATE PAGE ===== -->
+  <div id="page-generate">
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <label class="field-label">📅 期數</label>
+          <input type="number" id="gen-periods" min="1" placeholder="例如: 100 (最近100期)" class="input-full">
+          <div class="hint">以最近 N 期作為分析範圍</div>
+        </div>
+        <div>
+          <label class="field-label">🔢 最少次數</label>
+          <input type="number" id="gen-freq" min="1" placeholder="例如: 3 (出現3次或以上)" class="input-full">
+          <div class="hint">只選出現 N 次或以上的號碼</div>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <button class="btn btn-primary" style="width:100%;font-size:16px;padding:14px" onclick="handleGenerate()">🎰 生成號碼</button>
+      </div>
+      <div id="gen-error" class="error hidden"></div>
+    </div>
+    <div id="gen-result" class="card hidden"></div>
+    <div id="gen-eligible" class="card hidden"></div>
+  </div>
+
+  <!-- ===== ANALYSIS PAGE ===== -->
+  <div id="page-analysis" class="hidden">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+        <div style="flex:1;min-width:200px">
+          <label class="field-label">期數</label>
+          <input type="number" id="ana-periods" min="1" placeholder="例如: 100 (最近100期)" class="input-full">
+        </div>
+        <button class="btn btn-primary" onclick="handleAnalyze()">📊 分析</button>
+      </div>
+    </div>
+    <div id="ana-info" class="hidden" style="font-size:13px;color:#888;margin-bottom:12px"></div>
+    <div id="ana-result"></div>
+  </div>
+
+  <!-- ===== RECORDS PAGE ===== -->
+  <div id="page-records" class="hidden">
+    <div class="actions-bar">
+      <button class="btn btn-green" onclick="toggleAddForm()">＋ 新增記錄</button>
+      <button class="btn btn-blue" id="btn-export" onclick="handleExport()">📤 匯出 Excel</button>
+      <label class="btn btn-purple" style="margin:0">
+        📥 匯入 Excel
+        <input type="file" accept=".xlsx,.xls,.csv" onchange="handleImport(event)" style="display:none" id="import-input">
+      </label>
+      <div class="spacer"></div>
+      <button class="btn btn-red" id="btn-reset" onclick="handleReset()">🗑️ 重置</button>
+    </div>
+    <div id="add-form" class="card hidden">
+      <h3 style="font-size:16px;font-weight:600;color:#eab308;margin-bottom:12px">新增開獎記錄</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>日期</label>
+          <input type="date" id="form-date" class="date-input">
+        </div>
+        <div class="form-group"><label>No.1</label><input type="number" min="1" max="49" id="form-n1"></div>
+        <div class="form-group"><label>No.2</label><input type="number" min="1" max="49" id="form-n2"></div>
+        <div class="form-group"><label>No.3</label><input type="number" min="1" max="49" id="form-n3"></div>
+        <div class="form-group"><label>No.4</label><input type="number" min="1" max="49" id="form-n4"></div>
+        <div class="form-group"><label>No.5</label><input type="number" min="1" max="49" id="form-n5"></div>
+        <div class="form-group"><label>No.6</label><input type="number" min="1" max="49" id="form-n6"></div>
+        <div class="form-group"><label>特別號碼</label><input type="number" min="1" max="49" id="form-special" class="special-input"></div>
+        <div class="form-group"><label>&nbsp;</label><button class="btn btn-primary btn-sm" onclick="handleAddRecord()">確認新增</button></div>
+      </div>
+      <div id="form-error" class="error hidden"></div>
+    </div>
+    <div id="records-table"></div>
+    <div id="records-count" class="record-count"></div>
+  </div>
+
+</main>
+
+<footer>Mark Six 六合彩分析器 · 僅供參考，投注需謹慎</footer>
+
+<script>
+// ===== STORAGE =====
+const STORAGE_KEY = 'marksix_records';
+
+function getRecords() {
+  try { const d = localStorage.getItem(STORAGE_KEY); return d ? JSON.parse(d) : []; }
+  catch(e) { return []; }
+}
+function saveRecords(records) { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+function clearAllRecords() { localStorage.removeItem(STORAGE_KEY); }
+function genId() { return Date.now().toString(36) + Math.random().toString(36).substring(2); }
+
+function addRecordToStore(record) {
+  const records = getRecords();
+  records.unshift(record);
+  records.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  saveRecords(records);
+  return records;
+}
+
+function deleteRecordFromStore(id) {
+  const records = getRecords().filter(r => r.id !== id);
+  saveRecords(records);
+  return records;
+}
+
+// ===== UTILS =====
+function formatDate(iso) {
+  const d = new Date(iso);
+  return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear();
+}
+function ballColorClass(n) {
+  if(n>=1&&n<=9) return 'ball-r1-9';
+  if(n>=10&&n<=19) return 'ball-r10-19';
+  if(n>=20&&n<=29) return 'ball-r20-29';
+  if(n>=30&&n<=39) return 'ball-r30-39';
+  return 'ball-r40-49';
+}
+function analysisBallClass(n) {
+  if(n>=1&&n<=9) return 'ab-red';
+  if(n>=10&&n<=19) return 'ab-blue';
+  if(n>=20&&n<=29) return 'ab-green';
+  if(n>=30&&n<=39) return 'ab-purple';
+  return 'ab-yellow';
+}
+function parseDDMMYYYY(s) {
+  const parts = s.split(/[\/\-\.]/);
+  if(parts.length===3){
+    let dd=parseInt(parts[0]),mm=parseInt(parts[1]),yyyy=parseInt(parts[2]);
+    if(dd>=1&&dd<=31&&mm>=1&&mm<=12&&yyyy>=1900) return new Date(yyyy,mm-1,dd).toISOString();
+    yyyy=parseInt(parts[0]);mm=parseInt(parts[1]);dd=parseInt(parts[2]);
+    if(yyyy>=1900&&mm>=1&&mm<=12&&dd>=1&&dd<=31) return new Date(yyyy,mm-1,dd).toISOString();
+  }
+  const d=new Date(s);
+  if(!isNaN(d.getTime())) return d.toISOString();
+  return null;
+}
+function excelDateToISO(serial) {
+  const d = new Date((Math.floor(serial - 25569)) * 86400 * 1000);
+  return d.toISOString();
+}
+
+// ===== TAB SWITCHING =====
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
+  document.getElementById('page-generate').classList.toggle('hidden', tab !== 'generate');
+  document.getElementById('page-analysis').classList.toggle('hidden', tab !== 'analysis');
+  document.getElementById('page-records').classList.toggle('hidden', tab !== 'records');
+  if(tab === 'records') renderRecords();
+}
+
+// ===== GENERATE =====
+function handleGenerate() {
+  const errEl = document.getElementById('gen-error');
+  const resEl = document.getElementById('gen-result');
+  const eligEl = document.getElementById('gen-eligible');
+  errEl.classList.add('hidden');
+  resEl.classList.add('hidden');
+  eligEl.classList.add('hidden');
+
+  const n = parseInt(document.getElementById('gen-periods').value);
+  const freq = parseInt(document.getElementById('gen-freq').value);
+  if(isNaN(n)||n<1){errEl.textContent='⚠️ 請輸入有效期數';errEl.classList.remove('hidden');return;}
+  if(isNaN(freq)||freq<1){errEl.textContent='⚠️ 請輸入有效次數';errEl.classList.remove('hidden');return;}
+
+  const records = getRecords();
+  const recent = records.slice(0, n);
+  if(recent.length===0){errEl.textContent='⚠️ 無記錄可供分析，請先在「記錄」頁面新增數據';errEl.classList.remove('hidden');return;}
+
+  const counts = {};
+  for(let i=1;i<=49;i++) counts[i]=0;
+  for(const rec of recent) for(const num of rec.numbers) counts[num]++;
+
+  const qualified = [];
+  for(let i=1;i<=49;i++) if(counts[i]>=freq) qualified.push({number:i,count:counts[i]});
+  qualified.sort((a,b)=>b.count-a.count);
+
+  if(qualified.length<6){
+    errEl.textContent=`⚠️ 符合條件的號碼只有 ${qualified.length} 個（需至少6個），請降低次數要求或增加期數`;
+    errEl.classList.remove('hidden');
+    // Still show eligible
+    renderEligible(qualified, []);
+    return;
+  }
+
+  const pool = qualified.map(q=>q.number);
+  const selected = [];
+  const poolCopy = [...pool];
+  for(let i=0;i<6;i++){
+    const idx=Math.floor(Math.random()*poolCopy.length);
+    selected.push(poolCopy[idx]);
+    poolCopy.splice(idx,1);
+  }
+  selected.sort((a,b)=>a-b);
+
+  // Animate
+  resEl.classList.remove('hidden');
+  resEl.innerHTML = `<div class="result-area"><h3 style="font-size:16px;color:#aaa;margin-bottom:16px">🎯 生成結果</h3><div class="balls-row">${
+    [0,1,2,3,4,5].map(()=>`<div class="ball ball-placeholder">?</div>`).join('')
+  }</div></div>`;
+
+  setTimeout(()=>{
+    resEl.innerHTML = `<div class="result-area"><h3 style="font-size:16px;color:#aaa;margin-bottom:16px">🎯 生成結果</h3><div class="balls-row">${
+      selected.map(num=>`<div class="ball ${ballColorClass(num)} animate-appear">${num}</div>`).join('')
+    }</div><div style="margin-top:16px"><button class="btn btn-gray btn-sm" onclick="handleGenerate()">🔄 重新生成</button></div></div>`;
+  }, 700);
+
+  renderEligible(qualified, selected);
+}
+
+function renderEligible(qualified, selected) {
+  const el = document.getElementById('gen-eligible');
+  el.classList.remove('hidden');
+  el.innerHTML = `<h3 style="font-size:13px;font-weight:600;color:#888;margin-bottom:10px">📋 符合條件的號碼（共 ${qualified.length} 個）</h3><div style="display:flex;flex-wrap:wrap;gap:2px">${
+    qualified.map(e => {
+      const isSel = selected.includes(e.number);
+      return `<span class="eligible-tag ${isSel?'selected':'normal'}"><b>${e.number}</b> <span style="font-size:10px;opacity:0.7">(${e.count}次)</span></span>`;
+    }).join('')
+  }</div>`;
+}
+
+// ===== ANALYSIS =====
+function handleAnalyze() {
+  const n = parseInt(document.getElementById('ana-periods').value);
+  if(isNaN(n)||n<1) return;
+
+  const records = getRecords();
+  const recent = records.slice(0, n);
+  const infoEl = document.getElementById('ana-info');
+  const resEl = document.getElementById('ana-result');
+
+  infoEl.classList.remove('hidden');
+  infoEl.innerHTML = `分析最近 <span style="color:#eab308;font-weight:700">${recent.length}</span> 期記錄（不含特別號碼）`;
+
+  if(recent.length===0){
+    resEl.innerHTML = `<div class="empty-state"><div class="emoji">📭</div><p>無記錄可供分析</p></div>`;
+    return;
+  }
+
+  const counts = {};
+  for(let i=1;i<=49;i++) counts[i]=0;
+  for(const rec of recent) for(const num of rec.numbers) counts[num]++;
+
+  const totalDraws = recent.length;
+  const stats = [];
+  for(let i=1;i<=49;i++) stats.push({number:i, count:counts[i], probability: totalDraws>0?counts[i]/totalDraws:0});
+  stats.sort((a,b)=>b.count-a.count||b.probability-a.probability);
+
+  const maxCount = Math.max(...stats.map(s=>s.count),1);
+
+  resEl.innerHTML = `<div class="table-wrap"><table><thead><tr><th style="width:70px">No.</th><th style="width:80px">次數</th><th style="text-align:left">概率</th></tr></thead><tbody>${
+    stats.map((s,idx)=>`<tr style="background:${idx%2===0?'rgba(17,17,24,0.3)':'rgba(30,30,46,0.3)'}">
+      <td><span class="analysis-ball ${analysisBallClass(s.number)}">${s.number}</span></td>
+      <td style="font-family:monospace;font-size:16px;font-weight:700;color:#fff">${s.count}</td>
+      <td><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${(s.count/maxCount*100)}%"></div></div><span class="prob-text">${(s.probability*100).toFixed(1)}%</span></div></td>
+    </tr>`).join('')
+  }</tbody></table></div>`;
+}
+
+// ===== RECORDS =====
+function renderRecords() {
+  const records = getRecords();
+  const tableEl = document.getElementById('records-table');
+  const countEl = document.getElementById('records-count');
+  document.getElementById('btn-export').disabled = records.length === 0;
+  document.getElementById('btn-reset').disabled = records.length === 0;
+
+  if(records.length===0){
+    tableEl.innerHTML = `<div class="empty-state"><div class="emoji">📋</div><p style="font-size:16px">暫無記錄</p><p style="font-size:13px;margin-top:4px">請新增或匯入開獎記錄</p></div>`;
+    countEl.textContent = '';
+    return;
+  }
+
+  tableEl.innerHTML = `<div class="table-wrap"><table><thead><tr>
+    <th style="text-align:left">日期</th><th>No.1</th><th>No.2</th><th>No.3</th><th>No.4</th><th>No.5</th><th>No.6</th><th style="color:#f87171">特別號碼</th><th>操作</th>
+  </tr></thead><tbody>${
+    records.map((r,idx)=>`<tr style="background:${idx%2===0?'rgba(17,17,24,0.3)':'rgba(30,30,46,0.3)'}">
+      <td style="text-align:left;color:#ccc;white-space:nowrap">${formatDate(r.date)}</td>
+      ${r.numbers.map(n=>`<td><span class="record-ball rb-normal">${n}</span></td>`).join('')}
+      <td><span class="record-ball rb-special">${r.special}</span></td>
+      <td><button class="delete-btn" onclick="handleDeleteRecord('${r.id}')" title="刪除">🗑️</button></td>
+    </tr>`).join('')
+  }</tbody></table></div>`;
+  countEl.textContent = `共 ${records.length} 條記錄`;
+}
+
+let addFormVisible = false;
+function toggleAddForm() {
+  addFormVisible = !addFormVisible;
+  document.getElementById('add-form').classList.toggle('hidden', !addFormVisible);
+  document.getElementById('form-error').classList.add('hidden');
+}
+
+function handleAddRecord() {
+  const errEl = document.getElementById('form-error');
+  errEl.classList.add('hidden');
+
+  const dateVal = document.getElementById('form-date').value;
+  if(!dateVal){errEl.textContent='⚠️ 請輸入日期';errEl.classList.remove('hidden');return;}
+
+  const nums = [];
+  for(let i=1;i<=6;i++){
+    const v = parseInt(document.getElementById('form-n'+i).value);
+    if(isNaN(v)||v<1||v>49){errEl.textContent='⚠️ 號碼必須為 1-49';errEl.classList.remove('hidden');return;}
+    nums.push(v);
+  }
+  const spec = parseInt(document.getElementById('form-special').value);
+  if(isNaN(spec)||spec<1||spec>49){errEl.textContent='⚠️ 特別號碼必須為 1-49';errEl.classList.remove('hidden');return;}
+
+  const uniqueNums = new Set(nums);
+  if(uniqueNums.size!==6){errEl.textContent='⚠️ 6個號碼不能重複';errEl.classList.remove('hidden');return;}
+  if(uniqueNums.has(spec)){errEl.textContent='⚠️ 特別號碼不能與其他號碼重複';errEl.classList.remove('hidden');return;}
+
+  nums.sort((a,b)=>a-b);
+  addRecordToStore({
+    id: genId(),
+    date: new Date(dateVal+'T00:00:00').toISOString(),
+    numbers: nums,
+    special: spec
+  });
+
+  // Reset form
+  document.getElementById('form-date').value='';
+  for(let i=1;i<=6;i++) document.getElementById('form-n'+i).value='';
+  document.getElementById('form-special').value='';
+  addFormVisible=false;
+  document.getElementById('add-form').classList.add('hidden');
+  renderRecords();
+}
+
+function handleDeleteRecord(id) {
+  if(confirm('確定刪除此記錄？')){
+    deleteRecordFromStore(id);
+    renderRecords();
+  }
+}
+
+function handleReset() {
+  if(confirm('確定要重置所有記錄？此操作無法撤銷！')){
+    clearAllRecords();
+    renderRecords();
+  }
+}
+
+function handleExport() {
+  const records = getRecords();
+  if(records.length===0) return;
+  const data = records.map(r=>({
+    '日期': formatDate(r.date),
+    'No.1': r.numbers[0], 'No.2': r.numbers[1], 'No.3': r.numbers[2],
+    'No.4': r.numbers[3], 'No.5': r.numbers[4], 'No.6': r.numbers[5],
+    '特別號碼': r.special
+  }));
+  const ws = XLSX.utils.json_to_sheet(data);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Mark Six Records');
+  ws['!cols'] = [{wch:12},{wch:6},{wch:6},{wch:6},{wch:6},{wch:6},{wch:6},{wch:10}];
+  XLSX.writeFile(wb, 'marksix_records.xlsx');
+}
+
+function handleImport(event) {
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    try {
+      const data = new Uint8Array(evt.target.result);
+      const wb = XLSX.read(data, {type:'array'});
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const json = XLSX.utils.sheet_to_json(ws);
+
+      const newRecords = [];
+      for(const row of json){
+        let dateStr = null;
+        const rawDate = row['日期']||row['date']||row['Date'];
+        if(typeof rawDate==='number') dateStr = excelDateToISO(rawDate);
+        else if(typeof rawDate==='string') dateStr = parseDDMMYYYY(rawDate);
+        if(!dateStr) continue;
+
+        const nums = [];
+        for(let i=1;i<=6;i++){
+          const v = row['No.'+i]||row['no.'+i]||row['NO.'+i];
+          const n = parseInt(String(v));
+          if(!isNaN(n)&&n>=1&&n<=49) nums.push(n);
+        }
+        if(nums.length!==6) continue;
+
+        const specVal = row['特別號碼']||row['special']||row['Special'];
+        const spec = parseInt(String(specVal));
+        if(isNaN(spec)||spec<1||spec>49) continue;
+
+        newRecords.push({
+          id: genId()+Math.random().toString(36).substring(2,5),
+          date: dateStr,
+          numbers: nums.sort((a,b)=>a-b),
+          special: spec
+        });
+      }
+
+      if(newRecords.length===0){alert('未能從檔案中讀取有效記錄');return;}
+
+      const existing = getRecords();
+      const all = [...existing,...newRecords];
+      all.sort((a,b)=>new Date(b.date).getTime()-new Date(a.date).getTime());
+      saveRecords(all);
+      renderRecords();
+      alert('成功匯入 '+newRecords.length+' 條記錄');
+    } catch(err) {
+      alert('匯入失敗，請確認檔案格式正確');
+    }
+  };
+  reader.readAsArrayBuffer(file);
+  document.getElementById('import-input').value='';
+}
+
+// Initial render
+renderRecords();
+</script>
+</body>
+</html>
