@@ -120,6 +120,9 @@ footer{border-top:1px solid #1a1a28;padding:16px;text-align:center;font-size:11p
 
   <!-- ===== GENERATE PAGE ===== -->
   <div id="page-generate">
+    <div id="update-date-bar" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#a3a3a3;margin-bottom:12px;padding:9px 13px;background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.25);border-radius:8px">
+      📅 更新日期：<span id="update-date-val" style="color:#eab308;font-weight:600">--</span>
+    </div>
     <div class="card">
       <div class="grid-2">
         <div>
@@ -6329,7 +6332,7 @@ function getRecords() {
     return records;
   } catch(e) { return _BUILTIN_RECORDS.slice(); }
 }
-function saveRecords(records) { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+function saveRecords(records) { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); if (typeof renderUpdateDate === 'function') renderUpdateDate(); }
 function clearAllRecords() { localStorage.removeItem(STORAGE_KEY); localStorage.setItem(BUILTIN_VERSION_KEY, BUILTIN_VERSION); }
 function genId() { return Date.now().toString(36) + Math.random().toString(36).substring(2); }
 
@@ -6351,6 +6354,12 @@ function deleteRecordFromStore(id) {
 function formatDate(iso) {
   const d = new Date(iso);
   return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear();
+}
+function renderUpdateDate() {
+  const el = document.getElementById('update-date-val');
+  if (!el) return;
+  const records = getRecords();
+  el.textContent = records.length ? formatDate(records[0].date) : '--';
 }
 function ballColorClass(n) {
   if(n>=1&&n<=9) return 'ball-r1-9';
@@ -6659,6 +6668,7 @@ function handleImport(event) {
 
 // Initial render
 renderRecords();
+renderUpdateDate();
 </script>
 </body>
 </html>
