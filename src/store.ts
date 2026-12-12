@@ -5,18 +5,36 @@ const STORAGE_KEY = 'marksix_records';
 const BUILTIN_VERSION_KEY = 'marksix_builtin_version';
 const BUILTIN_ID_PREFIX = 'builtin-';
 
+function dateKey(iso: string): string {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return iso.slice(0, 10);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 export function getRecords(): DrawRecord[] {
   try {
     const data = localStorage.getItem(STORAGE_KEY);
     const appliedVersion = localStorage.getItem(BUILTIN_VERSION_KEY);
     let records: DrawRecord[] = data ? JSON.parse(data) as DrawRecord[] : [];
 
-    // 首次访问，或内置数据版本有更新时，同步内置开奖记录。
-    // 用户自行新增 / 汇入的记录（非 builtin- 前缀）会保留。
+    let changed = false;
+    // 首次访问，或内置数据版本有更新时，同步内置开奖记录（保留手动记录）
     if (appliedVersion !== DATA_VERSION) {
       const userRecords = records.filter(r => !r.id.startsWith(BUILTIN_ID_PREFIX));
       records = [...userRecords, ...BUILTIN_RECORDS];
-      records.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      changed = true;
+    }
+
+    // 日期重复以内置记录为准：删除与内置记录同一天的手动记录
+    const builtinDays = new Set(BUILTIN_RECORDS.map(r => dateKey(r.date)));
+    const deduped = records.filter(
+      r => r.id.startsWith(BUILTIN_ID_PREFIX) || !builtinDays.has(dateKey(r.date))
+    );
+    if (deduped.length !== records.length) changed = true;
+    records = deduped;
+
+    records.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    if (changed) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
       localStorage.setItem(BUILTIN_VERSION_KEY, DATA_VERSION);
     }

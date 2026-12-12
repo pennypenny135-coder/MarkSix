@@ -6292,16 +6292,37 @@ const _BUILTIN_RECORDS = BUILTIN_DATA.map((r, i) => ({
   special: r[2]
 }));
 
+function _dateKey(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso).slice(0, 10);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
 function getRecords() {
   try {
     const applied = localStorage.getItem(BUILTIN_VERSION_KEY);
     let records = [];
     const d = localStorage.getItem(STORAGE_KEY);
     if (d) { try { records = JSON.parse(d) || []; } catch(e) { records = []; } }
+
+    let changed = false;
     if (applied !== BUILTIN_VERSION) {
+      // 首次访问或内置数据版本更新：保留手动记录，灌入最新内置数据
       const userRecords = records.filter(r => !String(r.id).startsWith('builtin-'));
       records = userRecords.concat(_BUILTIN_RECORDS);
-      records.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      changed = true;
+    }
+
+    // 日期重复以内置记录为准：删除与内置记录同一天的手动记录
+    const builtinDays = new Set(_BUILTIN_RECORDS.map(r => _dateKey(r.date)));
+    const deduped = records.filter(r =>
+      String(r.id).startsWith('builtin-') || !builtinDays.has(_dateKey(r.date))
+    );
+    if (deduped.length !== records.length) changed = true;
+    records = deduped;
+
+    records.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    if (changed) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
       localStorage.setItem(BUILTIN_VERSION_KEY, BUILTIN_VERSION);
     }
