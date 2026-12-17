@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { getRecords } from '../store';
 import { NumberStat } from '../types';
 
+const WAVE_RED = [1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46];
+const WAVE_BLUE = [3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48];
 function getBallColor(num: number): string {
-  if (num >= 1 && num <= 9) return 'bg-red-500/20 text-red-400';
-  if (num >= 10 && num <= 19) return 'bg-blue-500/20 text-blue-400';
-  if (num >= 20 && num <= 29) return 'bg-green-500/20 text-green-400';
-  if (num >= 30 && num <= 39) return 'bg-purple-500/20 text-purple-400';
-  return 'bg-yellow-500/20 text-yellow-400';
+  if (WAVE_RED.includes(num)) return 'bg-red-500/20 text-red-400';
+  if (WAVE_BLUE.includes(num)) return 'bg-blue-500/20 text-blue-400';
+  return 'bg-green-500/20 text-green-400';
 }
 
 export default function AnalysisPage() {
