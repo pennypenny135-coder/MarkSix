@@ -3,6 +3,14 @@ import { DrawRecord } from '../types';
 import { getRecords, saveRecords, addRecord, deleteRecord, clearRecords, generateId } from '../store';
 import * as XLSX from 'xlsx';
 
+const WAVE_RED = [1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46];
+const WAVE_BLUE = [3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48];
+function waveBallColor(n: number): string {
+  if (WAVE_RED.includes(n)) return 'bg-red-500/20 text-red-400';
+  if (WAVE_BLUE.includes(n)) return 'bg-blue-500/20 text-blue-400';
+  return 'bg-green-500/20 text-green-400';
+}
+
 function formatDate(isoString: string): string {
   const d = new Date(isoString);
   const dd = String(d.getDate()).padStart(2, '0');
@@ -301,13 +309,13 @@ export default function RecordsPage() {
                   <td className="px-4 py-3 text-gray-300 whitespace-nowrap">{formatDate(r.date)}</td>
                   {r.numbers.map((n, i) => (
                     <td key={i} className="px-3 py-3 text-center">
-                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-yellow-500/20 text-yellow-400 font-bold text-sm">
+                      <span className={`inline-flex items-center justify-center w-8 h-8 rounded-full ${waveBallColor(n)} font-bold text-sm`}>
                         {n}
                       </span>
                     </td>
                   ))}
                   <td className="px-3 py-3 text-center">
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-500/20 text-red-400 font-bold text-sm">
+                    <span className={`inline-flex items-center justify-center w-8 h-8 rounded-full ${waveBallColor(r.special)} ring-2 ring-red-500 font-bold text-sm`}>
                       {r.special}
                     </span>
                   </td>
