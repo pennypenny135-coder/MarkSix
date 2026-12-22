@@ -159,6 +159,9 @@ export default function AnalysisPage() {
 
   return (
     <div className="space-y-6">
+      <div className="text-xs text-gray-500">
+        波色概率：實際占比 vs 理論占比（白線為理論基準；偏差以百分點 pt 計，正數＝高於理論）
+      </div>
       {/* Input */}
       <div className="bg-gray-800/80 backdrop-blur rounded-xl p-5 border border-gray-700">
         <div className="flex flex-wrap gap-4 items-end">
@@ -241,9 +244,6 @@ export default function AnalysisPage() {
 
               {/* 波色概率：實際 vs 理論 */}
               <div className="pt-2">
-                <div className="text-xs text-gray-500 mb-3">
-                  波色概率：實際占比 vs 理論占比（白線為理論基準；偏差以百分點 pt 計，正數＝高於理論）
-                </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   {renderWaveBlock(
                     '普通號 波色概率',
