@@ -1,1 +1,266 @@
-aW1wb3J0IHsgdXNlU3RhdGUgfSBmcm9tICdyZWFjdCc7CmltcG9ydCB7IGdldFJlY29yZHMgfSBmcm9tICcuLi9zdG9yZSc7CmltcG9ydCB7IE51bWJlclN0YXQgfSBmcm9tICcuLi90eXBlcyc7Cgpjb25zdCBXQVZFX1JFRCA9IFsxLDIsNyw4LDEyLDEzLDE4LDE5LDIzLDI0LDI5LDMwLDM0LDM1LDQwLDQ1LDQ2XTsKY29uc3QgV0FWRV9CTFVFID0gWzMsNCw5LDEwLDE0LDE1LDIwLDI1LDI2LDMxLDM2LDM3LDQxLDQyLDQ3LDQ4XTsKY29uc3QgVE9UQUxfTlVNQkVSUyA9IDQ5Owpjb25zdCBXQVZFX1RIRU9SWSA9IHsKICByZWQ6IFdBVkVfUkVELmxlbmd0aCAvIFRPVEFMX05VTUJFUlMsCiAgYmx1ZTogV0FWRV9CTFVFLmxlbmd0aCAvIFRPVEFMX05VTUJFUlMsCiAgZ3JlZW46IChUT1RBTF9OVU1CRVJTIC0gV0FWRV9SRUQubGVuZ3RoIC0gV0FWRV9CTFVFLmxlbmd0aCkgLyBUT1RBTF9OVU1CRVJTLAp9Owpjb25zdCBCQVJfU0NBTEUgPSAwLjY7IC8vIOmAsuW6puainea7v+agvOS7o+ihqCA2MCXvvIzmlrnkvr/lsI3nhafnkIboq5YgfjMzJQoKZnVuY3Rpb24gZ2V0QmFsbENvbG9yKG51bTogbnVtYmVyKTogc3RyaW5nIHsKICBpZiAoV0FWRV9SRUQuaW5jbHVkZXMobnVtKSkgcmV0dXJuICdiZy1yZWQtNTAwLzIwIHRleHQtcmVkLTQwMCc7CiAgaWYgKFdBVkVfQkxVRS5pbmNsdWRlcyhudW0pKSByZXR1cm4gJ2JnLWJsdWUtNTAwLzIwIHRleHQtYmx1ZS00MDAnOwogIHJldHVybiAnYmctZ3JlZW4tNTAwLzIwIHRleHQtZ3JlZW4tNDAwJzsKfQpmdW5jdGlvbiB3YXZlT2ZOdW0objogbnVtYmVyKTogJ3JlZCcgfCAnYmx1ZScgfCAnZ3JlZW4nIHsKICBpZiAoV0FWRV9SRUQuaW5jbHVkZXMobikpIHJldHVybiAncmVkJzsKICBpZiAoV0FWRV9CTFVFLmluY2x1ZGVzKG4pKSByZXR1cm4gJ2JsdWUnOwogIHJldHVybiAnZ3JlZW4nOwp9CgppbnRlcmZhY2UgV2F2ZVN0YXQgewogIGtleTogJ3JlZCcgfCAnYmx1ZScgfCAnZ3JlZW4nOwogIGxhYmVsOiBzdHJpbmc7CiAgY291bnQ6IG51bWJlcjsKICBhY3R1YWw6IG51bWJlcjsgLy8gMC4uMQogIHRoZW9yeTogbnVtYmVyOyAvLyAwLi4xCiAgZGlmZjogbnVtYmVyOyAgIC8vIOeZvuWIhum7niAoYWN0dWFsIC0gdGhlb3J5KSAqIDEwMAp9CmNvbnN0IFdBVkVfU1RZTEU6IFJlY29yZDxXYXZlU3RhdFsna2V5J10sIHsgYmFyOiBzdHJpbmc7IGRvdDogc3RyaW5nOyB0ZXh0OiBzdHJpbmcgfT4gPSB7CiAgcmVkOiAgIHsgYmFyOiAnYmctcmVkLTUwMCcsICAgZG90OiAnYmctcmVkLTUwMCcsICAgdGV4dDogJ3RleHQtcmVkLTQwMCcgfSwKICBibHVlOiAgeyBiYXI6ICdiZy1ibHVlLTUwMCcsICBkb3Q6ICdiZy1ibHVlLTUwMCcsICB0ZXh0OiAndGV4dC1ibHVlLTQwMCcgfSwKICBncmVlbjogeyBiYXI6ICdiZy1ncmVlbi01MDAnLCBkb3Q6ICdiZy1ncmVlbi01MDAnLCB0ZXh0OiAndGV4dC1ncmVlbi00MDAnIH0sCn07CmZ1bmN0aW9uIGNhbGNXYXZlU3RhdHMoY291bnRzOiBSZWNvcmQ8V2F2ZVN0YXRbJ2tleSddLCBudW1iZXI+LCB0b3RhbDogbnVtYmVyKTogV2F2ZVN0YXRbXSB7CiAgcmV0dXJuIChbJ3JlZCcsICdibHVlJywgJ2dyZWVuJ10gYXMgY29uc3QpLm1hcChrID0+IHsKICAgIGNvbnN0IGFjdHVhbCA9IHRvdGFsID4gMCA/IGNvdW50c1trXSAvIHRvdGFsIDogMDsKICAgIGNvbnN0IHRoZW9yeSA9IFdBVkVfVEhFT1JZW2tdOwogICAgcmV0dXJuIHsKICAgICAga2V5OiBrLAogICAgICBsYWJlbDogayA9PT0gJ3JlZCcgPyAn57SF5rOiJyA6IGsgPT09ICdibHVlJyA/ICfol43ms6InIDogJ+e2oOazoicsCiAgICAgIGNvdW50OiBjb3VudHNba10sCiAgICAgIGFjdHVhbCwKICAgICAgdGhlb3J5LAogICAgICBkaWZmOiAoYWN0dWFsIC0gdGhlb3J5KSAqIDEwMCwKICAgIH07CiAgfSk7Cn0KCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEFuYWx5c2lzUGFnZSgpIHsKICBjb25zdCBbcGVyaW9kcywgc2V0UGVyaW9kc10gPSB1c2VTdGF0ZSgnJyk7CiAgY29uc3QgW3N0YXRzLCBzZXRTdGF0c10gPSB1c2VTdGF0ZTxOdW1iZXJTdGF0W10gfCBudWxsPihudWxsKTsKICBjb25zdCBbdXNlZFBlcmlvZHMsIHNldFVzZWRQZXJpb2RzXSA9IHVzZVN0YXRlKDApOwogIGNvbnN0IFt3YXZlTm9ybWFsLCBzZXRXYXZlTm9ybWFsXSA9IHVzZVN0YXRlPFdhdmVTdGF0W10gfCBudWxsPihudWxsKTsKICBjb25zdCBbd2F2ZVNwZWNpYWwsIHNldFdhdmVTcGVjaWFsXSA9IHVzZVN0YXRlPFdhdmVTdGF0W10gfCBudWxsPihudWxsKTsKCiAgY29uc3QgaGFuZGxlQW5hbHl6ZSA9ICgpID0+IHsKICAgIGNvbnN0IG4gPSBwYXJzZUludChwZXJpb2RzLCAxMCk7CiAgICBpZiAoaXNOYU4obikgfHwgbiA8IDEpIHJldHVybjsKCiAgICBjb25zdCByZWNvcmRzID0gZ2V0UmVjb3JkcygpOwogICAgY29uc3QgcmVjZW50ID0gcmVjb3Jkcy5zbGljZSgwLCBuKTsKICAgIHNldFVzZWRQZXJpb2RzKHJlY2VudC5sZW5ndGgpOwoKICAgIGlmIChyZWNlbnQubGVuZ3RoID09PSAwKSB7CiAgICAgIHNldFN0YXRzKFtdKTsKICAgICAgc2V0V2F2ZU5vcm1hbChbXSk7CiAgICAgIHNldFdhdmVTcGVjaWFsKFtdKTsKICAgICAgcmV0dXJuOwogICAgfQoKICAgIC8vIENvdW50IGZyZXF1ZW5jeSBvZiBlYWNoIG51bWJlciAoMS00OSkgaW4gTm8uMSB0byBOby42IG9ubHkgKGV4Y2x1ZGUgc3BlY2lhbCkKICAgIGNvbnN0IGNvdW50czogUmVjb3JkPG51bWJlciwgbnVtYmVyPiA9IHt9OwogICAgZm9yIChsZXQgaSA9IDE7IGkgPD0gNDk7IGkrKykgY291bnRzW2ldID0gMDsKCiAgICBjb25zdCBub3JtYWxXYXZlOiBSZWNvcmQ8V2F2ZVN0YXRbJ2tleSddLCBudW1iZXI+ID0geyByZWQ6IDAsIGJsdWU6IDAsIGdyZWVuOiAwIH07CiAgICBjb25zdCBzcGVjaWFsV2F2ZTogUmVjb3JkPFdhdmVTdGF0WydrZXknXSwgbnVtYmVyPiA9IHsgcmVkOiAwLCBibHVlOiAwLCBncmVlbjogMCB9OwoKICAgIGZvciAoY29uc3QgcmVjb3JkIG9mIHJlY2VudCkgewogICAgICBmb3IgKGNvbnN0IG51bSBvZiByZWNvcmQubnVtYmVycykgewogICAgICAgIGNvdW50c1tudW1dKys7CiAgICAgICAgbm9ybWFsV2F2ZVt3YXZlT2ZOdW0obnVtKV0rKzsKICAgICAgfQogICAgICBpZiAocmVjb3JkLnNwZWNpYWwpIHNwZWNpYWxXYXZlW3dhdmVPZk51bShyZWNvcmQuc3BlY2lhbCldKys7CiAgICB9CgogICAgY29uc3QgdG90YWxEcmF3cyA9IHJlY2VudC5sZW5ndGg7CiAgICBjb25zdCByZXN1bHQ6IE51bWJlclN0YXRbXSA9IFtdOwogICAgZm9yIChsZXQgaSA9IDE7IGkgPD0gNDk7IGkrKykgewogICAgICByZXN1bHQucHVzaCh7CiAgICAgICAgbnVtYmVyOiBpLAogICAgICAgIGNvdW50OiBjb3VudHNbaV0sCiAgICAgICAgcHJvYmFiaWxpdHk6IHRvdGFsRHJhd3MgPiAwID8gY291bnRzW2ldIC8gdG90YWxEcmF3cyA6IDAsCiAgICAgIH0pOwogICAgfQoKICAgIC8vIFNvcnQgYnkgY291bnQgZGVzY2VuZGluZywgdGhlbiBieSBwcm9iYWJpbGl0eSBkZXNjZW5kaW5nCiAgICByZXN1bHQuc29ydCgoYSwgYikgPT4gYi5jb3VudCAtIGEuY291bnQgfHwgYi5wcm9iYWJpbGl0eSAtIGEucHJvYmFiaWxpdHkpOwogICAgc2V0U3RhdHMocmVzdWx0KTsKICAgIHNldFdhdmVOb3JtYWwoY2FsY1dhdmVTdGF0cyhub3JtYWxXYXZlLCB0b3RhbERyYXdzICogNikpOwogICAgc2V0V2F2ZVNwZWNpYWwoY2FsY1dhdmVTdGF0cyhzcGVjaWFsV2F2ZSwgdG90YWxEcmF3cykpOwogIH07CgogIGNvbnN0IG1heENvdW50ID0gc3RhdHMgPyBNYXRoLm1heCguLi5zdGF0cy5tYXAocyA9PiBzLmNvdW50KSwgMSkgOiAxOwoKICBjb25zdCByZW5kZXJXYXZlQmxvY2sgPSAoCiAgICB0aXRsZTogc3RyaW5nLAogICAgbm90ZTogc3RyaW5nLAogICAgcm93czogV2F2ZVN0YXRbXSB8IG51bGwKICApID0+ICgKICAgIDxkaXYgY2xhc3NOYW1lPSJiZy1ncmF5LTgwMC84MCBiYWNrZHJvcC1ibHVyIHJvdW5kZWQteGwgcC01IGJvcmRlciBib3JkZXItZ3JheS03MDAiPgogICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1iYXNlbGluZSBqdXN0aWZ5LWJldHdlZW4gbWItNCI+CiAgICAgICAgPGgzIGNsYXNzTmFtZT0idGV4dC1iYXNlIGZvbnQtYm9sZCB0ZXh0LXllbGxvdy00MDAiPnt0aXRsZX08L2gzPgogICAgICAgIDxzcGFuIGNsYXNzTmFtZT0idGV4dC14cyB0ZXh0LWdyYXktNDAwIj57bm90ZX08L3NwYW4+CiAgICAgIDwvZGl2PgogICAgICA8ZGl2IGNsYXNzTmFtZT0ic3BhY2UteS0zIj4KICAgICAgICB7KHJvd3MgfHwgW10pLm1hcCh3ID0+IHsKICAgICAgICAgIGNvbnN0IHN0ID0gV0FWRV9TVFlMRVt3LmtleV07CiAgICAgICAgICBjb25zdCBiYXJQY3QgPSBNYXRoLm1pbigxMDAsICh3LmFjdHVhbCAvIEJBUl9TQ0FMRSkgKiAxMDApOwogICAgICAgICAgY29uc3QgdGhlb3J5UG9zID0gKHcudGhlb3J5IC8gQkFSX1NDQUxFKSAqIDEwMDsKICAgICAgICAgIGNvbnN0IGRpZmZTdHIgPSBgJHt3LmRpZmYgPj0gMCA/ICcrJyA6ICcnfSR7dy5kaWZmLnRvRml4ZWQoMSl9YDsKICAgICAgICAgIHJldHVybiAoCiAgICAgICAgICAgIDxkaXYga2V5PXt3LmtleX0gY2xhc3NOYW1lPSJncmlkIGdyaWQtY29scy1bNjRweF83MHB4XzFmcl8xMjBweF0gaXRlbXMtY2VudGVyIGdhcC0zIHRleHQtc20iPgogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiI+CiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9e2B3LTMuNSBoLTMuNSByb3VuZGVkLWZ1bGwgJHtzdC5kb3R9YH0gLz4KICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT17YGZvbnQtYm9sZCAke3N0LnRleHR9YH0+e3cubGFiZWx9PC9zcGFuPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ0ZXh0LXJpZ2h0IGZvbnQtbW9ubyB0ZXh0LWdyYXktMzAwIj4KICAgICAgICAgICAgICAgIHt3LmNvdW50fSA8c3BhbiBjbGFzc05hbWU9InRleHQteHMgdGV4dC1ncmF5LTUwMCI+5qyhPC9zcGFuPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJyZWxhdGl2ZSBiZy1ncmF5LTcwMCByb3VuZGVkLWZ1bGwgaC00IG92ZXJmbG93LWhpZGRlbiI+CiAgICAgICAgICAgICAgICA8ZGl2CiAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT17YGgtZnVsbCByb3VuZGVkLWZ1bGwgJHtzdC5iYXJ9IHRyYW5zaXRpb24tYWxsIGR1cmF0aW9uLTUwMGB9CiAgICAgICAgICAgICAgICAgIHN0eWxlPXt7IHdpZHRoOiBgJHtiYXJQY3R9JWAgfX0KICAgICAgICAgICAgICAgIC8+CiAgICAgICAgICAgICAgICA8ZGl2CiAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0iYWJzb2x1dGUgdG9wLTAgYm90dG9tLTAgdy0wLjUgYmctd2hpdGUvODAiCiAgICAgICAgICAgICAgICAgIHN0eWxlPXt7IGxlZnQ6IGAke3RoZW9yeVBvc30lYCB9fQogICAgICAgICAgICAgICAgICB0aXRsZT17YOeQhuirliAkeyh3LnRoZW9yeSAqIDEwMCkudG9GaXhlZCgxKX0lYH0KICAgICAgICAgICAgICAgIC8+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InRleHQtcmlnaHQgZm9udC1tb25vIHRleHQteHMiPgogICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LXdoaXRlIGZvbnQtYm9sZCI+eyh3LmFjdHVhbCAqIDEwMCkudG9GaXhlZCgxKX0lPC9zcGFuPgogICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LWdyYXktNTAwIj4gLyB7KHcudGhlb3J5ICogMTAwKS50b0ZpeGVkKDEpfSU8L3NwYW4+CiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT17dy5kaWZmID49IDAgPyAndGV4dC1hbWJlci00MDAnIDogJ3RleHQtc2t5LTQwMCd9PgogICAgICAgICAgICAgICAgICDlgY/lt64ge2RpZmZTdHJ9cHQKICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICk7CiAgICAgICAgfSl9CiAgICAgIDwvZGl2PgogICAgPC9kaXY+CiAgKTsKCiAgcmV0dXJuICgKICAgIDxkaXYgY2xhc3NOYW1lPSJzcGFjZS15LTYiPgogICAgICB7LyogSW5wdXQgKi99CiAgICAgIDxkaXYgY2xhc3NOYW1lPSJiZy1ncmF5LTgwMC84MCBiYWNrZHJvcC1ibHVyIHJvdW5kZWQteGwgcC01IGJvcmRlciBib3JkZXItZ3JheS03MDAiPgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGZsZXgtd3JhcCBnYXAtNCBpdGVtcy1lbmQiPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXgtMSBtaW4tdy00OCI+CiAgICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9ImJsb2NrIHRleHQtc20gdGV4dC1ncmF5LTQwMCBtYi0yIj7mnJ/mlbg8L2xhYmVsPgogICAgICAgICAgICA8aW5wdXQKICAgICAgICAgICAgICB0eXBlPSJudW1iZXIiCiAgICAgICAgICAgICAgbWluPXsxfQogICAgICAgICAgICAgIHZhbHVlPXtwZXJpb2RzfQogICAgICAgICAgICAgIG9uQ2hhbmdlPXtlID0+IHNldFBlcmlvZHMoZS50YXJnZXQudmFsdWUpfQogICAgICAgICAgICAgIHBsYWNlaG9sZGVyPSLkvovlpoI6IDEwMCAo5pyA6L+RMTAw5pyfKSIKICAgICAgICAgICAgICBjbGFzc05hbWU9InctZnVsbCBiZy1ncmF5LTkwMCBib3JkZXIgYm9yZGVyLWdyYXktNjAwIHJvdW5kZWQtbGcgcHgtNCBweS0yLjUgdGV4dC13aGl0ZSBmb2N1czpib3JkZXIteWVsbG93LTUwMCBmb2N1czpvdXRsaW5lLW5vbmUiCiAgICAgICAgICAgIC8+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDxidXR0b24KICAgICAgICAgICAgb25DbGljaz17aGFuZGxlQW5hbHl6ZX0KICAgICAgICAgICAgZGlzYWJsZWQ9eyFwZXJpb2RzIHx8IHBhcnNlSW50KHBlcmlvZHMpIDwgMX0KICAgICAgICAgICAgY2xhc3NOYW1lPSJiZy15ZWxsb3ctNTAwIGhvdmVyOmJnLXllbGxvdy02MDAgZGlzYWJsZWQ6YmctZ3JheS02MDAgdGV4dC1ncmF5LTkwMCBmb250LWJvbGQgcHgtOCBweS0yLjUgcm91bmRlZC1sZyB0cmFuc2l0aW9uLWNvbG9ycyBjdXJzb3ItcG9pbnRlciBkaXNhYmxlZDpjdXJzb3Itbm90LWFsbG93ZWQiCiAgICAgICAgICA+CiAgICAgICAgICAgIPCfk4og5YiG5p6QCiAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICA8L2Rpdj4KICAgICAgPC9kaXY+CgogICAgICB7LyogUmVzdWx0cyAqL30KICAgICAge3N0YXRzICE9PSBudWxsICYmICgKICAgICAgICA8PgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9InRleHQtc20gdGV4dC1ncmF5LTQwMCI+CiAgICAgICAgICAgIOWIhuaekOacgOi/kSA8c3BhbiBjbGFzc05hbWU9InRleHQteWVsbG93LTQwMCBmb250LWJvbGQiPnt1c2VkUGVyaW9kc308L3NwYW4+IOacn+iomOmMhO+8iOS4jeWQq+eJueWIpeiZn+eivO+8iQogICAgICAgICAgPC9kaXY+CgogICAgICAgICAge3N0YXRzLmxlbmd0aCA9PT0gMCA/ICgKICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InRleHQtY2VudGVyIHB5LTEyIHRleHQtZ3JheS01MDAiPgogICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC00eGwgbWItMyI+8J+TrTwvcD4KICAgICAgICAgICAgICA8cD7nhKHoqJjpjITlj6/kvpvliIbmnpA8L3A+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgKSA6ICgKICAgICAgICAgICAgPD4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ib3ZlcmZsb3cteC1hdXRvIHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1ncmF5LTcwMCI+CiAgICAgICAgICAgICAgICA8dGFibGUgY2xhc3NOYW1lPSJ3LWZ1bGwgdGV4dC1zbSI+CiAgICAgICAgICAgICAgICAgIDx0aGVhZD4KICAgICAgICAgICAgICAgICAgICA8dHIgY2xhc3NOYW1lPSJiZy1ncmF5LTgwMCB0ZXh0LWdyYXktMzAwIj4KICAgICAgICAgICAgICAgICAgICAgIDx0aCBjbGFzc05hbWU9InB4LTQgcHktMyB0ZXh0LWNlbnRlciBmb250LXNlbWlib2xkIHctMjAiPk5vLjwvdGg+CiAgICAgICAgICAgICAgICAgICAgICA8dGggY2xhc3NOYW1lPSJweC00IHB5LTMgdGV4dC1jZW50ZXIgZm9udC1zZW1pYm9sZCB3LTI0Ij7mrKHmlbg8L3RoPgogICAgICAgICAgICAgICAgICAgICAgPHRoIGNsYXNzTmFtZT0icHgtNCBweS0zIHRleHQtbGVmdCBmb250LXNlbWlib2xkIj7mpoLnjoc8L3RoPgogICAgICAgICAgICAgICAgICAgIDwvdHI+CiAgICAgICAgICAgICAgICAgIDwvdGhlYWQ+CiAgICAgICAgICAgICAgICAgIDx0Ym9keT4KICAgICAgICAgICAgICAgICAgICB7c3RhdHMubWFwKChzLCBpZHgpID0+ICgKICAgICAgICAgICAgICAgICAgICAgIDx0cgogICAgICAgICAgICAgICAgICAgICAgICBrZXk9e3MubnVtYmVyfQogICAgICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9e2Bib3JkZXItdCBib3JkZXItZ3JheS03MDAvNTAgJHtpZHggJSAyID09PSAwID8gJ2JnLWdyYXktOTAwLzMwJyA6ICdiZy1ncmF5LTgwMC8zMCd9IGhvdmVyOmJnLWdyYXktNzAwLzMwIHRyYW5zaXRpb24tY29sb3JzYH0KICAgICAgICAgICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT0icHgtNCBweS0zIHRleHQtY2VudGVyIj4KICAgICAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9e2BpbmxpbmUtZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgdy05IGgtOSByb3VuZGVkLWZ1bGwgZm9udC1ib2xkIHRleHQtc20gJHtnZXRCYWxsQ29sb3Iocy5udW1iZXIpfWB9PgogICAgICAgICAgICAgICAgICAgICAgICAgICAge3MubnVtYmVyfQogICAgICAgICAgICAgICAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgICAgICAgICAgICAgPC90ZD4KICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT0icHgtNCBweS0zIHRleHQtY2VudGVyIGZvbnQtbW9ubyB0ZXh0LWxnIGZvbnQtYm9sZCB0ZXh0LXdoaXRlIj4KICAgICAgICAgICAgICAgICAgICAgICAgICB7cy5jb3VudH0KICAgICAgICAgICAgICAgICAgICAgICAgPC90ZD4KICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT0icHgtNCBweS0zIj4KICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTMiPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXgtMSBiZy1ncmF5LTcwMCByb3VuZGVkLWZ1bGwgaC00IG92ZXJmbG93LWhpZGRlbiI+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImgtZnVsbCByb3VuZGVkLWZ1bGwgYmctZ3JhZGllbnQtdG8tciBmcm9tLXllbGxvdy01MDAgdG8tb3JhbmdlLTUwMCB0cmFuc2l0aW9uLWFsbCBkdXJhdGlvbi01MDAiCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc3R5bGU9e3sgd2lkdGg6IGAkeyhzLmNvdW50IC8gbWF4Q291bnQpICogMTAwfSVgIH19CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0idGV4dC1ncmF5LTMwMCBmb250LW1vbm8gdGV4dC1zbSB3LTE2IHRleHQtcmlnaHQiPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICB7KHMucHJvYmFiaWxpdHkgKiAxMDApLnRvRml4ZWQoMSl9JQogICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgICAgICAgICA8L3RkPgogICAgICAgICAgICAgICAgICAgICAgPC90cj4KICAgICAgICAgICAgICAgICAgICApKX0KICAgICAgICAgICAgICAgICAgPC90Ym9keT4KICAgICAgICAgICAgICAgIDwvdGFibGU+CiAgICAgICAgICAgICAgPC9kaXY+CgogICAgICAgICAgICAgIHsvKiDms6LoibLmpoLnjofvvJrlr6bpmpsgdnMg55CG6KuWICovfQogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJwdC0yIj4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ0ZXh0LXhzIHRleHQtZ3JheS01MDAgbWItMyI+CiAgICAgICAgICAgICAgICAgIOazouiJsuamgueOh++8muWvpumam+WNoOavlCB2cyDnkIboq5bljaDmr5TvvIjnmb3nt5rngrrnkIboq5bln7rmupbvvJvlgY/lt67ku6Xnmb7liIbpu54gcHQg6KiI77yM5q2j5pW477yd6auY5pa855CG6KuW77yJCiAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJncmlkIGdyaWQtY29scy0xIGxnOmdyaWQtY29scy0yIGdhcC00Ij4KICAgICAgICAgICAgICAgICAge3JlbmRlcldhdmVCbG9jaygKICAgICAgICAgICAgICAgICAgICAn5pmu6YCa6JmfIOazouiJsuamgueOhycsCiAgICAgICAgICAgICAgICAgICAgYE5vLjHigJNOby4277yM5YWxICR7dXNlZFBlcmlvZHMgKiA2fSDlgIvnkINgLAogICAgICAgICAgICAgICAgICAgIHdhdmVOb3JtYWwKICAgICAgICAgICAgICAgICAgKX0KICAgICAgICAgICAgICAgICAge3JlbmRlcldhdmVCbG9jaygKICAgICAgICAgICAgICAgICAgICAn54m55Yil6JmfIOazouiJsuamgueOhycsCiAgICAgICAgICAgICAgICAgICAgYOeJueWIpeiZn+eivO+8jOWFsSAke3VzZWRQZXJpb2RzfSDlgIvnkINgLAogICAgICAgICAgICAgICAgICAgIHdhdmVTcGVjaWFsCiAgICAgICAgICAgICAgICAgICl9CiAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPC8+CiAgICAgICAgICApfQogICAgICAgIDwvPgogICAgICApfQogICAgPC9kaXY+CiAgKTsKfQo=
+import { useState } from 'react';
+import { getRecords } from '../store';
+import { NumberStat } from '../types';
+
+const WAVE_RED = [1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46];
+const WAVE_BLUE = [3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48];
+const TOTAL_NUMBERS = 49;
+const WAVE_THEORY = {
+  red: WAVE_RED.length / TOTAL_NUMBERS,
+  blue: WAVE_BLUE.length / TOTAL_NUMBERS,
+  green: (TOTAL_NUMBERS - WAVE_RED.length - WAVE_BLUE.length) / TOTAL_NUMBERS,
+};
+const BAR_SCALE = 0.6; // 進度條滿格代表 60%，方便對照理論 ~33%
+
+function getBallColor(num: number): string {
+  if (WAVE_RED.includes(num)) return 'bg-red-500/20 text-red-400';
+  if (WAVE_BLUE.includes(num)) return 'bg-blue-500/20 text-blue-400';
+  return 'bg-green-500/20 text-green-400';
+}
+function waveOfNum(n: number): 'red' | 'blue' | 'green' {
+  if (WAVE_RED.includes(n)) return 'red';
+  if (WAVE_BLUE.includes(n)) return 'blue';
+  return 'green';
+}
+
+interface WaveStat {
+  key: 'red' | 'blue' | 'green';
+  label: string;
+  count: number;
+  actual: number; // 0..1
+  theory: number; // 0..1
+  diff: number;   // 百分點 (actual - theory) * 100
+}
+const WAVE_STYLE: Record<WaveStat['key'], { bar: string; dot: string; text: string }> = {
+  red:   { bar: 'bg-red-500',   dot: 'bg-red-500',   text: 'text-red-400' },
+  blue:  { bar: 'bg-blue-500',  dot: 'bg-blue-500',  text: 'text-blue-400' },
+  green: { bar: 'bg-green-500', dot: 'bg-green-500', text: 'text-green-400' },
+};
+function calcWaveStats(counts: Record<WaveStat['key'], number>, total: number): WaveStat[] {
+  return (['red', 'blue', 'green'] as const).map(k => {
+    const actual = total > 0 ? counts[k] / total : 0;
+    const theory = WAVE_THEORY[k];
+    return {
+      key: k,
+      label: k === 'red' ? '紅波' : k === 'blue' ? '藍波' : '綠波',
+      count: counts[k],
+      actual,
+      theory,
+      diff: (actual - theory) * 100,
+    };
+  });
+}
+
+export default function AnalysisPage() {
+  const [periods, setPeriods] = useState('');
+  const [stats, setStats] = useState<NumberStat[] | null>(null);
+  const [usedPeriods, setUsedPeriods] = useState(0);
+  const [waveNormal, setWaveNormal] = useState<WaveStat[] | null>(null);
+  const [waveSpecial, setWaveSpecial] = useState<WaveStat[] | null>(null);
+
+  const handleAnalyze = () => {
+    const n = parseInt(periods, 10);
+    if (isNaN(n) || n < 1) return;
+
+    const records = getRecords();
+    const recent = records.slice(0, n);
+    setUsedPeriods(recent.length);
+
+    if (recent.length === 0) {
+      setStats([]);
+      setWaveNormal([]);
+      setWaveSpecial([]);
+      return;
+    }
+
+    // Count frequency of each number (1-49) in No.1 to No.6 only (exclude special)
+    const counts: Record<number, number> = {};
+    for (let i = 1; i <= 49; i++) counts[i] = 0;
+
+    const normalWave: Record<WaveStat['key'], number> = { red: 0, blue: 0, green: 0 };
+    const specialWave: Record<WaveStat['key'], number> = { red: 0, blue: 0, green: 0 };
+
+    for (const record of recent) {
+      for (const num of record.numbers) {
+        counts[num]++;
+        normalWave[waveOfNum(num)]++;
+      }
+      if (record.special) specialWave[waveOfNum(record.special)]++;
+    }
+
+    const totalDraws = recent.length;
+    const result: NumberStat[] = [];
+    for (let i = 1; i <= 49; i++) {
+      result.push({
+        number: i,
+        count: counts[i],
+        probability: totalDraws > 0 ? counts[i] / totalDraws : 0,
+      });
+    }
+
+    // Sort by count descending, then by probability descending
+    result.sort((a, b) => b.count - a.count || b.probability - a.probability);
+    setStats(result);
+    setWaveNormal(calcWaveStats(normalWave, totalDraws * 6));
+    setWaveSpecial(calcWaveStats(specialWave, totalDraws));
+  };
+
+  const maxCount = stats ? Math.max(...stats.map(s => s.count), 1) : 1;
+
+  const renderWaveBlock = (
+    title: string,
+    note: string,
+    rows: WaveStat[] | null
+  ) => (
+    <div className="bg-gray-800/80 backdrop-blur rounded-xl p-5 border border-gray-700">
+      <div className="flex items-baseline justify-between mb-4">
+        <h3 className="text-base font-bold text-yellow-400">{title}</h3>
+        <span className="text-xs text-gray-400">{note}</span>
+      </div>
+      <div className="space-y-3">
+        {(rows || []).map(w => {
+          const st = WAVE_STYLE[w.key];
+          const barPct = Math.min(100, (w.actual / BAR_SCALE) * 100);
+          const theoryPos = (w.theory / BAR_SCALE) * 100;
+          const diffStr = `${w.diff >= 0 ? '+' : ''}${w.diff.toFixed(1)}`;
+          return (
+            <div key={w.key} className="grid grid-cols-[64px_70px_1fr_120px] items-center gap-3 text-sm">
+              <div className="flex items-center gap-2">
+                <span className={`w-3.5 h-3.5 rounded-full ${st.dot}`} />
+                <span className={`font-bold ${st.text}`}>{w.label}</span>
+              </div>
+              <div className="text-right font-mono text-gray-300">
+                {w.count} <span className="text-xs text-gray-500">次</span>
+              </div>
+              <div className="relative bg-gray-700 rounded-full h-4 overflow-hidden">
+                <div
+                  className={`h-full rounded-full ${st.bar} transition-all duration-500`}
+                  style={{ width: `${barPct}%` }}
+                />
+                <div
+                  className="absolute top-0 bottom-0 w-0.5 bg-white/80"
+                  style={{ left: `${theoryPos}%` }}
+                  title={`理論 ${(w.theory * 100).toFixed(1)}%`}
+                />
+              </div>
+              <div className="text-right font-mono text-xs">
+                <span className="text-white font-bold">{(w.actual * 100).toFixed(1)}%</span>
+                <span className="text-gray-500"> / {(w.theory * 100).toFixed(1)}%</span>
+                <div className={w.diff >= 0 ? 'text-amber-400' : 'text-sky-400'}>
+                  偏差 {diffStr}pt
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="space-y-6">
+      {/* Input */}
+      <div className="bg-gray-800/80 backdrop-blur rounded-xl p-5 border border-gray-700">
+        <div className="flex flex-wrap gap-4 items-end">
+          <div className="flex-1 min-w-48">
+            <label className="block text-sm text-gray-400 mb-2">期數</label>
+            <input
+              type="number"
+              min={1}
+              value={periods}
+              onChange={e => setPeriods(e.target.value)}
+              placeholder="例如: 100 (最近100期)"
+              className="w-full bg-gray-900 border border-gray-600 rounded-lg px-4 py-2.5 text-white focus:border-yellow-500 focus:outline-none"
+            />
+          </div>
+          <button
+            onClick={handleAnalyze}
+            disabled={!periods || parseInt(periods) < 1}
+            className="bg-yellow-500 hover:bg-yellow-600 disabled:bg-gray-600 text-gray-900 font-bold px-8 py-2.5 rounded-lg transition-colors cursor-pointer disabled:cursor-not-allowed"
+          >
+            📊 分析
+          </button>
+        </div>
+      </div>
+
+      {/* Results */}
+      {stats !== null && (
+        <>
+          <div className="text-sm text-gray-400">
+            分析最近 <span className="text-yellow-400 font-bold">{usedPeriods}</span> 期記錄（不含特別號碼）
+          </div>
+
+          {stats.length === 0 ? (
+            <div className="text-center py-12 text-gray-500">
+              <p className="text-4xl mb-3">📭</p>
+              <p>無記錄可供分析</p>
+            </div>
+          ) : (
+            <>
+              <div className="overflow-x-auto rounded-xl border border-gray-700">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="bg-gray-800 text-gray-300">
+                      <th className="px-4 py-3 text-center font-semibold w-20">No.</th>
+                      <th className="px-4 py-3 text-center font-semibold w-24">次數</th>
+                      <th className="px-4 py-3 text-left font-semibold">概率</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {stats.map((s, idx) => (
+                      <tr
+                        key={s.number}
+                        className={`border-t border-gray-700/50 ${idx % 2 === 0 ? 'bg-gray-900/30' : 'bg-gray-800/30'} hover:bg-gray-700/30 transition-colors`}
+                      >
+                        <td className="px-4 py-3 text-center">
+                          <span className={`inline-flex items-center justify-center w-9 h-9 rounded-full font-bold text-sm ${getBallColor(s.number)}`}>
+                            {s.number}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-center font-mono text-lg font-bold text-white">
+                          {s.count}
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="flex items-center gap-3">
+                            <div className="flex-1 bg-gray-700 rounded-full h-4 overflow-hidden">
+                              <div
+                                className="h-full rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 transition-all duration-500"
+                                style={{ width: `${(s.count / maxCount) * 100}%` }}
+                              />
+                            </div>
+                            <span className="text-gray-300 font-mono text-sm w-16 text-right">
+                              {(s.probability * 100).toFixed(1)}%
+                            </span>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* 波色概率：實際 vs 理論 */}
+              <div className="pt-2">
+                <div className="text-xs text-gray-500 mb-3">
+                  波色概率：實際占比 vs 理論占比（白線為理論基準；偏差以百分點 pt 計，正數＝高於理論）
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  {renderWaveBlock(
+                    '普通號 波色概率',
+                    `No.1–No.6，共 ${usedPeriods * 6} 個球`,
+                    waveNormal
+                  )}
+                  {renderWaveBlock(
+                    '特別號 波色概率',
+                    `特別號碼，共 ${usedPeriods} 個球`,
+                    waveSpecial
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
