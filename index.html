@@ -167,9 +167,9 @@ footer{border-top:1px solid #1a1a28;padding:16px;text-align:center;font-size:11p
         <button class="btn btn-primary" onclick="handleAnalyze()">📊 分析</button>
       </div>
     </div>
+    <div style="font-size:12px;color:#888;margin-bottom:12px">波色概率：實際占比 vs 理論占比（白線為理論基準；偏差以百分點 pt 計，正數＝高於理論）</div>
     <div id="ana-info" class="hidden" style="font-size:13px;color:#888;margin-bottom:12px"></div>
     <div id="ana-result"></div>
-    <div style="font-size:12px;color:#888;margin-bottom:12px">波色概率：實際占比 vs 理論占比（白線為理論基準；偏差以百分點 pt 計，正數＝高於理論）</div>
   </div>
 
   <!-- ===== RECORDS PAGE ===== -->
@@ -205,7 +205,9 @@ footer{border-top:1px solid #1a1a28;padding:16px;text-align:center;font-size:11p
     <div id="records-table"></div>
     <div id="records-count" class="record-count"></div>
   </div>
+
 </main>
+
 <footer>Mark Six 六合彩分析器 · 僅供參考，投注需謹慎</footer>
 
 <script>
@@ -213,8 +215,13 @@ footer{border-top:1px solid #1a1a28;padding:16px;text-align:center;font-size:11p
 const STORAGE_KEY = 'marksix_records';
 const BUILTIN_VERSION_KEY = 'marksix_builtin_version';
 
-const BUILTIN_VERSION = '2026-12-10';
+const BUILTIN_VERSION = '2026-12-22.20261224-082846';
 const BUILTIN_DATA = [
+['2026-12-22T00:00:00.000Z',[2,19,25,29,33,42],15],
+['2026-12-19T00:00:00.000Z',[4,18,19,38,39,42],17],
+['2026-12-17T00:00:00.000Z',[9,35,37,42,44,46],43],
+['2026-12-15T00:00:00.000Z',[5,12,23,26,45,46],13],
+['2026-12-12T00:00:00.000Z',[4,13,18,36,39,47],11],
 ['2026-12-10T00:00:00.000Z',[11,15,25,28,31,32],44],
 ['2026-12-08T00:00:00.000Z',[5,8,11,34,35,43],21],
 ['2026-12-05T00:00:00.000Z',[15,23,25,28,39,40],29],
