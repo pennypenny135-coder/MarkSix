@@ -47,11 +47,9 @@ input:focus{border-color:#eab308}
 .error{color:#f87171;font-size:13px;margin-top:8px}
 .ball{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;font-size:20px;font-weight:700;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
 .ball-sm{width:32px;height:32px;font-size:13px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
-.ball-r1-9{background:linear-gradient(135deg,#ef4444,#dc2626)}
-.ball-r10-19{background:linear-gradient(135deg,#3b82f6,#2563eb)}
-.ball-r20-29{background:linear-gradient(135deg,#22c55e,#16a34a)}
-.ball-r30-39{background:linear-gradient(135deg,#a855f7,#7c3aed)}
-.ball-r40-49{background:linear-gradient(135deg,#eab308,#ca8a04)}
+.ball-red{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.ball-blue{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+.ball-green{background:linear-gradient(135deg,#22c55e,#16a34a)}
 .ball-placeholder{background:#374151;color:#666}
 .result-area{text-align:center;padding:24px}
 .balls-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}
@@ -67,6 +65,22 @@ tr:hover{background:rgba(55,65,81,0.2)}
 .progress-bar{flex:1;height:16px;background:#2a2a3a;border-radius:8px;overflow:hidden}
 .progress-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#eab308,#f97316);transition:width 0.5s}
 .prob-text{font-family:monospace;font-size:13px;color:#ccc;width:50px;text-align:right}
+.wave-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.wave-block{background:rgba(30,30,46,0.8);border:1px solid #2a2a3a;border-radius:12px;padding:20px}
+.wave-block-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:8px;flex-wrap:wrap}
+.wave-block-title h3{font-size:15px;font-weight:700;color:#eab308;margin:0}
+.wave-block-title span{font-size:12px;color:#888}
+.wave-row{display:grid;grid-template-columns:68px 70px 1fr 125px;align-items:center;gap:10px;font-size:13px;margin-bottom:12px}
+.wave-row:last-child{margin-bottom:0}
+.wave-label{display:flex;align-items:center;gap:8px;font-weight:700}
+.wave-dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex-shrink:0}
+.wave-count{text-align:right;font-family:monospace;color:#ccc}
+.wave-bar{position:relative;flex:1;height:16px;background:#2a2a3a;border-radius:8px;overflow:hidden}
+.wave-bar-fill{height:100%;border-radius:8px;transition:width 0.5s}
+.wave-bar-theory{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,0.85)}
+.wave-val{text-align:right;font-family:monospace;font-size:12px;line-height:1.35}
+.wave-diff-hi{color:#fbbf24}
+.wave-diff-lo{color:#38bdf8}
 .actions-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 .form-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
 .form-group{display:flex;flex-direction:column;gap:4px}
@@ -85,11 +99,8 @@ tr:hover{background:rgba(55,65,81,0.2)}
 .ab-red{background:rgba(239,68,68,0.15);color:#f87171}
 .ab-blue{background:rgba(59,130,246,0.15);color:#60a5fa}
 .ab-green{background:rgba(34,197,94,0.15);color:#4ade80}
-.ab-purple{background:rgba(168,85,247,0.15);color:#c084fc}
-.ab-yellow{background:rgba(234,179,8,0.15);color:#fbbf24}
 .record-ball{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:12px;font-weight:700}
-.rb-normal{background:rgba(234,179,8,0.15);color:#fbbf24}
-.rb-special{background:rgba(239,68,68,0.15);color:#f87171}
+.rb-special{box-shadow:0 0 0 2px rgba(239,68,68,0.85)}
 .spacer{flex:1}
 footer{border-top:1px solid #1a1a28;padding:16px;text-align:center;font-size:11px;color:#444;margin-top:40px}
 .hidden{display:none}
@@ -156,6 +167,7 @@ footer{border-top:1px solid #1a1a28;padding:16px;text-align:center;font-size:11p
         <button class="btn btn-primary" onclick="handleAnalyze()">📊 分析</button>
       </div>
     </div>
+    <div style="font-size:12px;color:#888;margin-bottom:12px">波色概率：實際占比 vs 理論占比（白線為理論基準；偏差以百分點 pt 計，正數＝高於理論）</div>
     <div id="ana-info" class="hidden" style="font-size:13px;color:#888;margin-bottom:12px"></div>
     <div id="ana-result"></div>
   </div>
@@ -203,7 +215,7 @@ footer{border-top:1px solid #1a1a28;padding:16px;text-align:center;font-size:11p
 const STORAGE_KEY = 'marksix_records';
 const BUILTIN_VERSION_KEY = 'marksix_builtin_version';
 
-const BUILTIN_VERSION = '2026-12-27.20261228-100627';
+const BUILTIN_VERSION = '2026-12-27.20261228-100718';
 const BUILTIN_DATA = [
 ['2026-12-27T00:00:00.000Z',[1,3,17,25,26,33],11],
 ['2026-12-24T00:00:00.000Z',[8,24,26,27,40,46],39],
@@ -6368,20 +6380,11 @@ function renderUpdateDate() {
   const records = getRecords();
   el.textContent = records.length ? formatDate(records[0].date) : '--';
 }
-function ballColorClass(n) {
-  if(n>=1&&n<=9) return 'ball-r1-9';
-  if(n>=10&&n<=19) return 'ball-r10-19';
-  if(n>=20&&n<=29) return 'ball-r20-29';
-  if(n>=30&&n<=39) return 'ball-r30-39';
-  return 'ball-r40-49';
-}
-function analysisBallClass(n) {
-  if(n>=1&&n<=9) return 'ab-red';
-  if(n>=10&&n<=19) return 'ab-blue';
-  if(n>=20&&n<=29) return 'ab-green';
-  if(n>=30&&n<=39) return 'ab-purple';
-  return 'ab-yellow';
-}
+var WAVE_RED=[1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46];
+var WAVE_BLUE=[3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48];
+function waveOf(n){return WAVE_RED.indexOf(n)>=0?'red':(WAVE_BLUE.indexOf(n)>=0?'blue':'green');}
+function ballColorClass(n){return 'ball-'+waveOf(n);}
+function analysisBallClass(n){return 'ab-'+waveOf(n);}
 function parseDDMMYYYY(s) {
   const parts = s.split(/[\/\-\.]/);
   if(parts.length===3){
@@ -6499,7 +6502,12 @@ function handleAnalyze() {
 
   const counts = {};
   for(let i=1;i<=49;i++) counts[i]=0;
-  for(const rec of recent) for(const num of rec.numbers) counts[num]++;
+  const normalWave = {red:0,blue:0,green:0};
+  const specialWave = {red:0,blue:0,green:0};
+  for(const rec of recent){
+    for(const num of rec.numbers){ counts[num]++; normalWave[waveOf(num)]++; }
+    if(rec.special) specialWave[waveOf(rec.special)]++;
+  }
 
   const totalDraws = recent.length;
   const stats = [];
@@ -6508,13 +6516,53 @@ function handleAnalyze() {
 
   const maxCount = Math.max(...stats.map(s=>s.count),1);
 
-  resEl.innerHTML = `<div class="table-wrap"><table><thead><tr><th style="width:70px">No.</th><th style="width:80px">次數</th><th style="text-align:left">概率</th></tr></thead><tbody>${
+  const waveNumberTable = `<div class="table-wrap"><table><thead><tr><th style="width:70px">No.</th><th style="width:80px">次數</th><th style="text-align:left">概率</th></tr></thead><tbody>${
     stats.map((s,idx)=>`<tr style="background:${idx%2===0?'rgba(17,17,24,0.3)':'rgba(30,30,46,0.3)'}">
       <td><span class="analysis-ball ${analysisBallClass(s.number)}">${s.number}</span></td>
       <td style="font-family:monospace;font-size:16px;font-weight:700;color:#fff">${s.count}</td>
       <td><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${(s.count/maxCount*100)}%"></div></div><span class="prob-text">${(s.probability*100).toFixed(1)}%</span></div></td>
     </tr>`).join('')
   }</tbody></table></div>`;
+
+  resEl.innerHTML = waveNumberTable + `
+    <div style="margin-top:20px">
+      <div class="wave-grid">
+        ${renderWaveBlock('普通號 波色概率', `No.1–No.6，共 ${totalDraws*6} 個球`, normalWave, totalDraws*6)}
+        ${renderWaveBlock('特別號 波色概率', `特別號碼，共 ${totalDraws} 個球`, specialWave, totalDraws)}
+      </div>
+    </div>`;
+}
+
+const WAVE_THEORY = {
+  red: WAVE_RED.length/49,
+  blue: WAVE_BLUE.length/49,
+  green: (49-WAVE_RED.length-WAVE_BLUE.length)/49
+};
+const WAVE_BAR_SCALE = 0.6;
+function renderWaveBlock(title, note, counts, total){
+  const meta = [
+    {key:'red', label:'紅波', color:'#ef4444'},
+    {key:'blue', label:'藍波', color:'#3b82f6'},
+    {key:'green', label:'綠波', color:'#22c55e'}
+  ];
+  return `<div class="wave-block">
+    <div class="wave-block-title"><h3>${title}</h3><span>${note}</span></div>
+    ${meta.map(m=>{
+      const actual = total>0 ? counts[m.key]/total : 0;
+      const theory = WAVE_THEORY[m.key];
+      const diff = (actual-theory)*100;
+      const barPct = Math.min(100, actual/WAVE_BAR_SCALE*100);
+      const theoryPos = theory/WAVE_BAR_SCALE*100;
+      const diffStr = (diff>=0?'+':'')+diff.toFixed(1);
+      const diffCls = diff>=0?'wave-diff-hi':'wave-diff-lo';
+      return `<div class="wave-row">
+        <div class="wave-label"><span class="wave-dot" style="background:${m.color}"></span><span style="color:${m.color}">${m.label}</span></div>
+        <div class="wave-count">${counts[m.key]} <span style="font-size:10px;color:#666">次</span></div>
+        <div class="wave-bar"><div class="wave-bar-fill" style="width:${barPct}%;background:${m.color}"></div><div class="wave-bar-theory" style="left:${theoryPos}%"></div></div>
+        <div class="wave-val"><span style="color:#fff;font-weight:700">${(actual*100).toFixed(1)}%</span> <span style="color:#666">/ ${(theory*100).toFixed(1)}%</span><div class="${diffCls}">偏差 ${diffStr}pt</div></div>
+      </div>`;
+    }).join('')}
+  </div>`;
 }
 
 // ===== RECORDS =====
@@ -6536,8 +6584,8 @@ function renderRecords() {
   </tr></thead><tbody>${
     records.map((r,idx)=>`<tr style="background:${idx%2===0?'rgba(17,17,24,0.3)':'rgba(30,30,46,0.3)'}">
       <td style="text-align:left;color:#ccc;white-space:nowrap">${formatDate(r.date)}</td>
-      ${r.numbers.map(n=>`<td><span class="record-ball rb-normal">${n}</span></td>`).join('')}
-      <td><span class="record-ball rb-special">${r.special}</span></td>
+      ${r.numbers.map(n=>`<td><span class="record-ball ab-${waveOf(n)}">${n}</span></td>`).join('')}
+      <td><span class="record-ball ab-${waveOf(r.special)} rb-special">${r.special}</span></td>
       <td><button class="delete-btn" onclick="handleDeleteRecord('${r.id}')" title="刪除">🗑️</button></td>
     </tr>`).join('')
   }</tbody></table></div>`;

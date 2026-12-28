@@ -1,7 +1,7 @@
 /** 内置开奖数据 - 自动生成，请勿手动编辑 */
 import { DrawRecord } from '../types';
 
-export const DATA_VERSION = '2026-12-27.20261228-100627';
+export const DATA_VERSION = '2026-12-27.20261228-100718';
 
 export const BUILTIN_RECORDS: DrawRecord[] = [
   { id: 'builtin-2026-137-136', date: '2026-12-27T00:00:00.000Z', numbers: [1, 3, 17, 25, 26, 33], special: 11 },
