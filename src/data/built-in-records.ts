@@ -1,9 +1,11 @@
 /** 内置开奖数据 - 自动生成，请勿手动编辑 */
 import { DrawRecord } from '../types';
 
-export const DATA_VERSION = '2026-12-22.20261224-082846';
+export const DATA_VERSION = '2026-12-27.20261228-100627';
 
 export const BUILTIN_RECORDS: DrawRecord[] = [
+  { id: 'builtin-2026-137-136', date: '2026-12-27T00:00:00.000Z', numbers: [1, 3, 17, 25, 26, 33], special: 11 },
+  { id: 'builtin-2026-136-135', date: '2026-12-24T00:00:00.000Z', numbers: [8, 24, 26, 27, 40, 46], special: 39 },
   { id: 'builtin-2026-135-134', date: '2026-12-22T00:00:00.000Z', numbers: [2, 19, 25, 29, 33, 42], special: 15 },
   { id: 'builtin-2026-134-133', date: '2026-12-19T00:00:00.000Z', numbers: [4, 18, 19, 38, 39, 42], special: 17 },
   { id: 'builtin-2026-133-132', date: '2026-12-17T00:00:00.000Z', numbers: [9, 35, 37, 42, 44, 46], special: 43 },
